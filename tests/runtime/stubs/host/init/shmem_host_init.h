@@ -52,3 +52,10 @@ int aclshmemx_init_attr_with_buffers(int, aclshmemx_init_attr_t*, const aclshmem
 void* aclshmemx_get_buffer_ptr(const void*);
 int aclshmem_finalize();
 int aclshmemx_set_qp_num(data_op_engine_type_t, uint32_t);
+enum aclshmemx_net_layer_t : uint32_t {
+    ACLSHMEM_NET_LAYER_0 = 0,
+    ACLSHMEM_NET_LAYER_1 = 1,
+    ACLSHMEM_NET_LAYER_DEFAULT = 0xffffffffU,
+};
+int aclshmemx_get_qp_num(data_op_engine_type_t, uint32_t*);
+int aclshmemx_get_qp_net_layer(data_op_engine_type_t, int, uint32_t, aclshmemx_net_layer_t*);

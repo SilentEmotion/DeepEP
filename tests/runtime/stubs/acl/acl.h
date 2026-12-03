@@ -6,6 +6,10 @@
 #include <cstdint>
 using aclrtContext = void*;
 using aclrtStream = void*;
+int aclInit(const char*);
+int aclFinalize();
+int aclrtSetDevice(int32_t);
+int aclrtResetDevice(int32_t);
 int aclrtCreateStream(aclrtStream*);
 int aclrtSynchronizeStream(aclrtStream);
 int aclrtDestroyStream(aclrtStream);
